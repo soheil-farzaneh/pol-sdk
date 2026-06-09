@@ -1,0 +1,12 @@
+{
+    "name": "aqayepardakht/pol-sdk",
+    "autoload": {
+        "psr-4": {
+            "Aqayepardakht\\PolSdk\\": "src/"
+        }
+    },
+    "require": {
+        "aqayepardakht/http": "^2.0"
+    },
+    "minimum-stability": "dev"
+}
