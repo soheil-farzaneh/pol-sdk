@@ -40,6 +40,8 @@ class PolAuthorizeStrategy implements PolPaymentStrategy {
         if ($response->status == 'error') {
             throw new \Exception("Error: ".$response->message, $response->code);
         }
+
+        return $response;
    
     }
 }

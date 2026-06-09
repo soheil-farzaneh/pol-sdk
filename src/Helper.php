@@ -1,6 +1,6 @@
 <?php
 
-namespace Aqayepardakht\PhpSdk;
+namespace Aqayepardakht\PolSdk;
 
 class Helper {
     public static function validateCardsNumber($card) {
