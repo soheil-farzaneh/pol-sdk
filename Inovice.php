@@ -30,9 +30,6 @@ class Invoice {
 
     public function validate(): void {
         $this->validateAmount();
-        if (isset($this->cards)) {
-            $this->validateCards();
-        }
         if (isset($this->phone)) {
             $this->validateMobile();
         }
@@ -46,18 +43,6 @@ class Invoice {
 
         if ($amount <= 1000 || $amount >= 100000000) {
             throw new \InvalidArgumentException('مبلغ باید بیشتر از 1000 تومان و کمتر از 100,000,000 باشد');
-        }
-    }
-
-    private function validateCards(): void {
-        $cardNumbers = $this->cards ?? [];
-
-        if (!is_array($cardNumbers)) {
-            $cardNumbers = [$cardNumbers];
-        }
-
-        foreach ($cardNumbers as $card) {
-            Helper::validateCardsNumber($card);
         }
     }
 

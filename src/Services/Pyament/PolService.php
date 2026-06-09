@@ -19,9 +19,7 @@ class PaymentService {
         $trackingCode = $this->process(
             PaymentStrategyFactory::make('authorize', $this->pin, $this->invoice)
         );
-
-        $this->invoice->setTrackingCode($trackingCode);
-
+        
         return $this;
     }
 

@@ -43,7 +43,7 @@ class Helper {
     }
 
     public static function getBaseUrl($route = null) {
-        $url = 'https://api.aqayepardakht.ir/v3/';
+        $url = 'http://aqp-p.shaparak.ir/api/';
 
         if ($route) $url .= $route;
 
