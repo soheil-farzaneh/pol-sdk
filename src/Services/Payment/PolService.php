@@ -6,7 +6,7 @@ use Aqayepardakht\PolSdk\Interfaces\PolPaymentStrategy;
 use Aqayepardakht\PolSdk\Services\Payment\PolStrategyFactory;
 use Aqayepardakht\PolSdk\Invoice;
 
-class PaymentService {
+class PolService {
     private string $pin;
     public Invoice $invoice;
 
@@ -29,10 +29,9 @@ class PaymentService {
         );
 
         if ($response->status == 'success') {
-            $traceCode = $response->tracking_code;
+            $trackingCode = $response->tracking_code;
+            $this->invoice->setTrackingCode($trackingCode);
         }
-
-        $this->invoice->setTrackingCode($trackingCode);
 
         return $this;
     }
@@ -44,7 +43,7 @@ class PaymentService {
         return $this;
     }
 
-    protected function process(PolStrategyFactory $strategy) {
+    protected function process(PolPaymentStrategy $strategy) {
         try {
             return $strategy->process();
         } catch (\Exception $e) {
