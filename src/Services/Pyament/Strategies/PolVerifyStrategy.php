@@ -10,16 +10,12 @@ use Aqayepardakht\PolSdk\Invoice;
 class PolVerifyStrategy implements PolPaymentStrategy {
 
     protected $pin;
-
-    /**
-     * Invoice object
-     *
-     * @var Invoice
-    */
+    protected $code;
     protected $invoice;
 
-    public function __construct(string $pin, Invoice $invoice) {
+    public function __construct(string $code, string $pin, Invoice $invoice) {
         $this->pin     = $pin;
+        $this->code    = $code;
         $this->invoice = $invoice;
     }
 
@@ -28,6 +24,7 @@ class PolVerifyStrategy implements PolPaymentStrategy {
  
         $params        = $this->invoice->getItems();
         $params["pin"] = $this->pin;
+        $params["code"] = $this->code;
 
         $response = (new Client())->post(Helper::getBaseUrl('verify'), $params);
 

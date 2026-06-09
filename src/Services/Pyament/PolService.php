@@ -3,7 +3,7 @@
 namespace Aqayepardakht\PolSdk\Services\Payment;
 
 use Aqayepardakht\PolSdk\Interfaces\PolPaymentStrategy;
-use Aqayepardakht\PolSdk\Services\Payment\PolPaymentStrategyFactory;
+use Aqayepardakht\PolSdk\Services\Payment\PolStrategyFactory;
 use Aqayepardakht\PolSdk\Invoice;
 
 class PaymentService {
@@ -16,34 +16,35 @@ class PaymentService {
     }
 
     public function authorize(): self {
-        $trackingCode = $this->process(
-            PaymentStrategyFactory::make('authorize', $this->pin, $this->invoice)
+        $this->process(
+            PolStrategyFactory::make('authorize', $this->pin, $this->invoice)
         );
-
-        $this->invoice->setTrackingCode($trackingCode);
 
         return $this;
     }
 
     public function getOtp(): self {
-        $trackingCode = $this->process(
-            PaymentStrategyFactory::make('otp', $this->pin, $this->invoice)
+        $response = $this->process(
+            PolStrategyFactory::make('otp', $this->pin, $this->invoice)
         );
+
+        if ($response->status == 'success') {
+            $traceCode = $response->tracking_code;
+        }
 
         $this->invoice->setTrackingCode($trackingCode);
 
         return $this;
     }
 
-    public function verify(?string $trackingCode = null): self {
-        $trackingCode = $trackingCode ?? $this->invoice->getTrackingCode();
+    public function verify(string $code): self {
 
-        $this->process(PaymentStrategyFactory::make('verify', $trackingCode));
+        $this->process(PolStrategyFactory::make('verify', $code, $this->pin, $this->invoice));
 
         return $this;
     }
 
-    protected function process(PaymentStrategy $strategy) {
+    protected function process(PolStrategyFactory $strategy) {
         try {
             return $strategy->process();
         } catch (\Exception $e) {
