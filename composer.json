@@ -1,5 +1,13 @@
 {
     "name": "aqayepardakht/pol-sdk",
+    "description": "Official PHP SDK for POL payment gateway",
+    "authors": [
+        {
+            "name": "Soheil Farzaneh",
+            "email": "soheilfarzaaneh@gmail.com"
+        }
+    ],
+    "type": "library",
     "autoload": {
         "psr-4": {
             "Aqayepardakht\\PolSdk\\": "src/"
