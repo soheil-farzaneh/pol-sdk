@@ -19,11 +19,11 @@ class PolStrategyFactory
                 [$pin, $invoice] = $params;
                 return new PolAuthorizeStrategy($pin, $invoice);
             case 'otp':
-                [$pin, $traceCode, $amount] = $params;
-                return new PolOtpStrategy($pin, $traceCode, $amount);
+                [$pin, $invoice] = $params;
+                return new PolOtpStrategy($pin, $invoice);
             case 'verify':
-                [$trackingCode] = $params;
-                return new PolVerifyStrategy($trackingCode);
+                [$code, $pin, $invoice] = $params;
+                return new PolVerifyStrategy($code, $pin, $invoice);
             default:
                 throw new \InvalidArgumentException("Invalid payment strategy type: $type");
         }

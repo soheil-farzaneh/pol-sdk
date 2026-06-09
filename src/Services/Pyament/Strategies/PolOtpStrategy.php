@@ -24,7 +24,7 @@ class PolOtpStrategy implements PolPaymentStrategy {
         $params        = $this->invoice->getItems();
         $params["pin"] = $this->pin;
 
-        $response = (new Client())->post(Helper::getBaseUrl('authorize'), $params);
+        $response = (new Client())->post(Helper::getBaseUrl('create'), $params);
 
         $response = $response->json();
 
